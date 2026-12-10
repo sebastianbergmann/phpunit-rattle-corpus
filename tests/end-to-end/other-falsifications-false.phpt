@@ -13,12 +13,6 @@ var_dump($project->runPhpunit(['--no-output']));
 $project->printFilesIn($project->directory() . '/.rattle.cache');
 --EXPECT--
 int(2)
-falsifiedtest-testisfalsifiedintwoways-1239dc19/corpus/8b836469b6ec8bb562332868a2a2c01ada4622fec462a23840244d05484c0173:
+falsifiedtest-testisfalsifiedintwoways-1239dc19/corpus/68bc84d2d9ccbc9dc308a1f790ec1c7d4a34a92c2cf816fa86cc5f04267e01d0:
 choice-sequence v1
-1
-0
-1
-0
-1
-0
-0
+1001

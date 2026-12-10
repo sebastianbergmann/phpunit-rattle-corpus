@@ -10,24 +10,14 @@ $project = FixtureProject::create(['falsified']);
 
 var_dump($project->runPhpunit(['--no-output']));
 
-// the minimal counterexample is [0, 0, 0], the simplest counterexample that
-// falsified the property in another way is [8, 9]
+// the minimal counterexample is 1001, the simplest counterexample that
+// falsified the property in another way is 1000
 $project->printFilesIn($project->directory() . '/.rattle.cache');
 --EXPECT--
 int(2)
-falsifiedtest-testisfalsifiedintwoways-1239dc19/corpus/2ff4bb1ad2a4d2743455da56feab90e0fa99e1a4f1d2d4dc80f5bdb7ee8b8d69:
+falsifiedtest-testisfalsifiedintwoways-1239dc19/corpus/68bc84d2d9ccbc9dc308a1f790ec1c7d4a34a92c2cf816fa86cc5f04267e01d0:
 choice-sequence v1
-1
-8
-1
-9
-0
-falsifiedtest-testisfalsifiedintwoways-1239dc19/corpus/8b836469b6ec8bb562332868a2a2c01ada4622fec462a23840244d05484c0173:
+1001
+falsifiedtest-testisfalsifiedintwoways-1239dc19/corpus/7c1d9623cf64765e4eb0d5def3e07284bb1e626dc2c1e3e9460494a0a6880f9a:
 choice-sequence v1
-1
-0
-1
-0
-1
-0
-0
+1000

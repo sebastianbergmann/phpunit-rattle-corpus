@@ -9,8 +9,6 @@
  */
 namespace PHPUnit\RattleCorpus\Fixture;
 
-use function count;
-use function in_array;
 use DomainException;
 use LengthException;
 use PHPUnit\Framework\Attributes\Property;
@@ -19,22 +17,24 @@ use PHPUnit\Framework\TestCase;
 final class FalsifiedTest extends TestCase
 {
     /**
-     * A list of three or more values falsifies the property, and so does a
-     * shorter list that contains a 9, which shrinking finds on the way.
+     * A value that is greater than 1000 falsifies the property, and so does
+     * 1000, in another way. Shrinking tries 1000 whatever the seed is, as it
+     * is the value below the minimal counterexample, and the examples that
+     * are generated before the property is falsified are unlikely to be 1000.
      *
-     * @param list<int<0, 9>> $values
+     * @param int<0, 1000000> $value
      */
     #[Property]
-    public function testIsFalsifiedInTwoWays(array $values): void
+    public function testIsFalsifiedInTwoWays(int $value): void
     {
-        if (count($values) >= 3) {
-            throw new LengthException('too long');
+        if ($value > 1000) {
+            throw new LengthException('too large');
         }
 
-        if (in_array(9, $values, true)) {
-            throw new DomainException('contains 9');
+        if ($value === 1000) {
+            throw new DomainException('is 1000');
         }
 
-        $this->assertLessThan(3, count($values));
+        $this->assertLessThan(1000, $value);
     }
 }
