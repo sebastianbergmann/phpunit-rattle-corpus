@@ -24,11 +24,11 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.5",
-        "phpunit/phpunit": "dev-feature/property-based-testing",
+        "phpunit/phpunit": "^14.0@dev",
         "sebastian/choice-sequence": "^1.0@dev"
     },
     "require-dev": {
-        "sebastian/rattle": "dev-main"
+        "sebastian/rattle": "^1.0@dev"
     },
     "config": {
         "platform": {
