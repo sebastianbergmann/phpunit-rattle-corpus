@@ -6,4 +6,6 @@ Use my [PGP key](https://sebastian-bergmann.de/gpg.asc) for encrypted email, for
 
 **Please do not report security vulnerabilities through public GitHub issues, discussions, or pull requests.**
 
+Instead, please email `sebastian@phpunit.de`.
+
 `phpunit/rattle-corpus` writes files to the cache directory that it is configured with, with the privileges of the user that runs PHPUnit.
