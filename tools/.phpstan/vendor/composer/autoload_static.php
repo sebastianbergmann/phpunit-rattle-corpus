@@ -39,6 +39,11 @@ class ComposerStaticInitdca1d9bc6875a500c3e750fa72a300eb
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'SebastianBergmann\\PHPStanRules\\NoAsymmetricVisibilityRule' => __DIR__ . '/..' . '/sebastian/phpstan-rules/src/NoAsymmetricVisibilityRule.php',
+        'SebastianBergmann\\PHPStanRules\\NoConstructorPropertyPromotionRule' => __DIR__ . '/..' . '/sebastian/phpstan-rules/src/NoConstructorPropertyPromotionRule.php',
+        'SebastianBergmann\\PHPStanRules\\NoNullCoalescingAssignmentOperatorRule' => __DIR__ . '/..' . '/sebastian/phpstan-rules/src/NoNullCoalescingAssignmentOperatorRule.php',
+        'SebastianBergmann\\PHPStanRules\\NoPropertyHookRule' => __DIR__ . '/..' . '/sebastian/phpstan-rules/src/NoPropertyHookRule.php',
+        'SebastianBergmann\\PHPStanRules\\NoTernaryOperatorRule' => __DIR__ . '/..' . '/sebastian/phpstan-rules/src/NoTernaryOperatorRule.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
