@@ -138,9 +138,14 @@ final readonly class FixtureProject
     private function filesIn(string $directory, string $prefix): array
     {
         $names = scandir($directory);
+
+        if ($names === false) {
+            return [];
+        }
+
         $files = [];
 
-        foreach ($names === false ? [] : $names as $name) {
+        foreach ($names as $name) {
             if ($name === '.' || $name === '..') {
                 continue;
             }
@@ -220,7 +225,11 @@ EOT;
 
         $names = scandir($path);
 
-        foreach ($names === false ? [] : $names as $name) {
+        if ($names === false) {
+            $names = [];
+        }
+
+        foreach ($names as $name) {
             if ($name !== '.' && $name !== '..') {
                 self::remove($path . '/' . $name);
             }

@@ -148,7 +148,11 @@ final class CorpusTest extends TestCase
 
         $names = scandir($path);
 
-        foreach ($names === false ? [] : $names as $name) {
+        if ($names === false) {
+            $names = [];
+        }
+
+        foreach ($names as $name) {
             if ($name !== '.' && $name !== '..') {
                 $this->remove($path . '/' . $name);
             }
